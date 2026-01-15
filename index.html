@@ -1,0 +1,848 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>class RocketLazyLoadScripts{constructor(){this.v="1.2.3",this.triggerEvents=["keydown","mousedown","mousemove","touchmove","touchstart","touchend","wheel"],this.userEventHandler=this._triggerListener.bind(this),this.touchStartHandler=this._onTouchStart.bind(this),this.touchMoveHandler=this._onTouchMove.bind(this),this.touchEndHandler=this._onTouchEnd.bind(this),this.clickHandler=this._onClick.bind(this),this.interceptedClicks=[],window.addEventListener("pageshow",t=>{this.persisted=t.persisted}),window.addEventListener("DOMContentLoaded",()=>{this._preconnect3rdParties()}),this.delayedScripts={normal:[],async:[],defer:[]},this.trash=[],this.allJQueries=[]}_addUserInteractionListener(t){if(document.hidden){t._triggerListener();return}this.triggerEvents.forEach(e=>window.addEventListener(e,t.userEventHandler,{passive:!0})),window.addEventListener("touchstart",t.touchStartHandler,{passive:!0}),window.addEventListener("mousedown",t.touchStartHandler),document.addEventListener("visibilitychange",t.userEventHandler)}_removeUserInteractionListener(){this.triggerEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!0})),document.removeEventListener("visibilitychange",this.userEventHandler)}_onTouchStart(t){"HTML"!==t.target.tagName&&(window.addEventListener("touchend",this.touchEndHandler),window.addEventListener("mouseup",this.touchEndHandler),window.addEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.addEventListener("mousemove",this.touchMoveHandler),t.target.addEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"onclick","rocket-onclick"),this._pendingClickStarted())}_onTouchMove(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler),t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this._pendingClickFinished()}_onTouchEnd(t){window.removeEventListener("touchend",this.touchEndHandler),window.removeEventListener("mouseup",this.touchEndHandler),window.removeEventListener("touchmove",this.touchMoveHandler,{passive:!0}),window.removeEventListener("mousemove",this.touchMoveHandler)}_onClick(t){t.target.removeEventListener("click",this.clickHandler),this._renameDOMAttribute(t.target,"rocket-onclick","onclick"),this.interceptedClicks.push(t),t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),this._pendingClickFinished()}_replayClicks(){window.removeEventListener("touchstart",this.touchStartHandler,{passive:!0}),window.removeEventListener("mousedown",this.touchStartHandler),this.interceptedClicks.forEach(t=>{t.target.dispatchEvent(new MouseEvent("click",{view:t.view,bubbles:!0,cancelable:!0}))})}_waitForPendingClicks(){return new Promise(t=>{this._isClickPending?this._pendingClickFinished=t:t()})}_pendingClickStarted(){this._isClickPending=!0}_pendingClickFinished(){this._isClickPending=!1}_renameDOMAttribute(t,e,r){t.hasAttribute&&t.hasAttribute(e)&&(event.target.setAttribute(r,event.target.getAttribute(e)),event.target.removeAttribute(e))}_triggerListener(){this._removeUserInteractionListener(this),"loading"===document.readyState?document.addEventListener("DOMContentLoaded",this._loadEverythingNow.bind(this)):this._loadEverythingNow()}_preconnect3rdParties(){let t=[];document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(e=>{if(e.hasAttribute("src")){let r=new URL(e.src).origin;r!==location.origin&&t.push({src:r,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this._batchInjectResourceHints(t,"preconnect")}async _loadEverythingNow(){this.lastBreath=Date.now(),this._delayEventListeners(this),this._delayJQueryReady(this),this._handleDocumentWrite(),this._registerAllDelayedScripts(),this._preloadAllScripts(),await this._loadScriptsFromList(this.delayedScripts.normal),await this._loadScriptsFromList(this.delayedScripts.defer),await this._loadScriptsFromList(this.delayedScripts.async);try{await this._triggerDOMContentLoaded(),await this._triggerWindowLoad()}catch(t){console.error(t)}window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this._waitForPendingClicks().then(()=>{this._replayClicks()}),this._emptyTrash()}_registerAllDelayedScripts(){document.querySelectorAll("script[type=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _transformScript(t){return new Promise((await this._littleBreath(),navigator.userAgent.indexOf("Firefox/")>0||""===navigator.vendor)?e=>{let r=document.createElement("script");[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),r.setAttribute(e,t.nodeValue))}),t.text&&(r.text=t.text),r.hasAttribute("src")?(r.addEventListener("load",e),r.addEventListener("error",e)):(r.text=t.text,e());try{t.parentNode.replaceChild(r,t)}catch(i){e()}}:async e=>{function r(){t.setAttribute("data-rocket-status","failed"),e()}try{let i=t.getAttribute("data-rocket-type"),n=t.getAttribute("data-rocket-src");t.text,i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",function r(){t.setAttribute("data-rocket-status","executed"),e()}),t.addEventListener("error",r),n?(t.removeAttribute("data-rocket-src"),t.src=n):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}catch(s){r()}})}async _loadScriptsFromList(t){let e=t.shift();return e&&e.isConnected?(await this._transformScript(e),this._loadScriptsFromList(t)):Promise.resolve()}_preloadAllScripts(){this._batchInjectResourceHints([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}_batchInjectResourceHints(t,e){var r=document.createDocumentFragment();t.forEach(t=>{let i=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(i){let n=document.createElement("link");n.href=i,n.rel=e,"preconnect"!==e&&(n.as="script"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),r.appendChild(n),this.trash.push(n)}}),document.head.appendChild(r)}_delayEventListeners(t){let e={};function r(t,r){!function t(r){!e[r]&&(e[r]={originalFunctions:{add:r.addEventListener,remove:r.removeEventListener},eventsToRewrite:[]},r.addEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.add.apply(r,arguments)},r.removeEventListener=function(){arguments[0]=i(arguments[0]),e[r].originalFunctions.remove.apply(r,arguments)});function i(t){return e[r].eventsToRewrite.indexOf(t)>=0?"rocket-"+t:t}}(t),e[t].eventsToRewrite.push(r)}function i(t,e){let r=t[e];Object.defineProperty(t,e,{get:()=>r||function(){},set(i){t["rocket"+e]=r=i}})}r(document,"DOMContentLoaded"),r(window,"DOMContentLoaded"),r(window,"load"),r(window,"pageshow"),r(document,"readystatechange"),i(document,"onreadystatechange"),i(window,"onload"),i(window,"onpageshow")}_delayJQueryReady(t){let e;function r(r){if(r&&r.fn&&!t.allJQueries.includes(r)){r.fn.ready=r.fn.init.prototype.ready=function(e){return t.domReadyFired?e.bind(document)(r):document.addEventListener("rocket-DOMContentLoaded",()=>e.bind(document)(r)),r([])};let i=r.fn.on;r.fn.on=r.fn.init.prototype.on=function(){if(this[0]===window){function t(t){return t.split(" ").map(t=>"load"===t||0===t.indexOf("load.")?"rocket-jquery-load":t).join(" ")}"string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=t(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(e=>{let r=arguments[0][e];delete arguments[0][e],arguments[0][t(e)]=r})}return i.apply(this,arguments),this},t.allJQueries.push(r)}e=r}r(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){r(t)}})}async _triggerDOMContentLoaded(){this.domReadyFired=!0,await this._littleBreath(),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),window.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this._littleBreath(),document.dispatchEvent(new Event("rocket-readystatechange")),await this._littleBreath(),document.rocketonreadystatechange&&document.rocketonreadystatechange()}async _triggerWindowLoad(){await this._littleBreath(),window.dispatchEvent(new Event("rocket-load")),await this._littleBreath(),window.rocketonload&&window.rocketonload(),await this._littleBreath(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this._littleBreath();let t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this._littleBreath(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}_handleDocumentWrite(){let t=new Map;document.write=document.writeln=function(e){let r=document.currentScript;r||console.error("WPRocket unable to document.write this: "+e);let i=document.createRange(),n=r.parentElement,s=t.get(r);void 0===s&&(s=r.nextSibling,t.set(r,s));let a=document.createDocumentFragment();i.setStart(a,0),a.appendChild(i.createContextualFragment(e)),n.insertBefore(a,s)}}async _littleBreath(){Date.now()-this.lastBreath>45&&(await this._requestAnimFrame(),this.lastBreath=Date.now())}async _requestAnimFrame(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}_emptyTrash(){this.trash.forEach(t=>t.remove())}static run(){let t=new RocketLazyLoadScripts;t._addUserInteractionListener(t)}}RocketLazyLoadScripts.run();</script>
+	
+		<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v22.9 - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Cinesiologia3 - Institucional</title>
+	<link rel="canonical" href="https://edfisicadozero.com.br/cinesiologia3/" />
+	<meta property="og:locale" content="pt_BR" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Cinesiologia3 - Institucional" />
+	<meta property="og:description" content="E-BOOK CINESIOLOGIA DA  MUSCULAÇÃO SEJA REFERÊNCIA! DESVENDE OS FUNDAMENTOS DA CINESIOLOGIA E DOMINE + DE 140 EXERCÍCIOS Mergulhe em um conteúdo rico e abrangente que descomplica a cinesiologia. Desde ilustrações detalhadas até análises aprofundadas, este ebook é essencial para quem deseja elevar seu posicionamento profissional ao próximo nível.  SAIBA O QUE VOCÊ IRÁ APRENDER COM [&hellip;]" />
+	<meta property="og:url" content="https://edfisicadozero.com.br/cinesiologia3/" />
+	<meta property="og:site_name" content="Institucional" />
+	<meta property="article:publisher" content="https://www.facebook.com/ed.fisicadozero" />
+	<meta property="article:modified_time" content="2025-08-26T23:21:42+00:00" />
+	<meta property="og:image" content="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Est. tempo de leitura" />
+	<meta name="twitter:data1" content="11 minutos" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://edfisicadozero.com.br/cinesiologia3/","url":"https://edfisicadozero.com.br/cinesiologia3/","name":"Cinesiologia3 - Institucional","isPartOf":{"@id":"https://edfisicadozero.com.br/#website"},"primaryImageOfPage":{"@id":"https://edfisicadozero.com.br/cinesiologia3/#primaryimage"},"image":{"@id":"https://edfisicadozero.com.br/cinesiologia3/#primaryimage"},"thumbnailUrl":"https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp","datePublished":"2024-05-12T23:09:14+00:00","dateModified":"2025-08-26T23:21:42+00:00","breadcrumb":{"@id":"https://edfisicadozero.com.br/cinesiologia3/#breadcrumb"},"inLanguage":"pt-BR","potentialAction":[{"@type":"ReadAction","target":["https://edfisicadozero.com.br/cinesiologia3/"]}]},{"@type":"ImageObject","inLanguage":"pt-BR","@id":"https://edfisicadozero.com.br/cinesiologia3/#primaryimage","url":"https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp","contentUrl":"https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp","width":1080,"height":1350},{"@type":"BreadcrumbList","@id":"https://edfisicadozero.com.br/cinesiologia3/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://edfisicadozero.com.br/"},{"@type":"ListItem","position":2,"name":"Cinesiologia3"}]},{"@type":"WebSite","@id":"https://edfisicadozero.com.br/#website","url":"https://edfisicadozero.com.br/","name":"Educação Física do Zero","description":"Educação Física do Zero&#039; é o ponto de referência para personal trainers buscando aprimorar suas habilidades, com guias práticos, dicas de treinamento, conteúdo educacional de alta qualidade e as últimas notícias da indústria de fitness. Tudo para auxiliar você a alcançar o máximo em sua carreira de treinador personalizado.&quot;","publisher":{"@id":"https://edfisicadozero.com.br/#organization"},"alternateName":"Ed. física do Zero","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://edfisicadozero.com.br/?s={search_term_string}"},"query-input":"required name=search_term_string"}],"inLanguage":"pt-BR"},{"@type":"Organization","@id":"https://edfisicadozero.com.br/#organization","name":"Educação Física do Zero","alternateName":"Ed. física do Zero","url":"https://edfisicadozero.com.br/","logo":{"@type":"ImageObject","inLanguage":"pt-BR","@id":"https://edfisicadozero.com.br/#/schema/logo/image/","url":"https://edfisicadozero.com.br/wp-content/uploads/2023/05/Design-sem-nome-19-3.png","contentUrl":"https://edfisicadozero.com.br/wp-content/uploads/2023/05/Design-sem-nome-19-3.png","width":1640,"height":516,"caption":"Educação Física do Zero"},"image":{"@id":"https://edfisicadozero.com.br/#/schema/logo/image/"},"sameAs":["https://www.facebook.com/ed.fisicadozero","https://www.instagram.com/ed_fisicadozero/","https://www.youtube.com/@ed.fisicadozero3543"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<script type="rocketlazyloadscript" data-rocket-type='application/javascript' id='pys-version-script'>console.log('PixelYourSite PRO version 10.0.1.1');</script>
+<link rel="alternate" type="application/rss+xml" title="Feed para Institucional &raquo;" href="https://edfisicadozero.com.br/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Feed de comentários para Institucional &raquo;" href="https://edfisicadozero.com.br/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://edfisicadozero.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fedfisicadozero.com.br%2Fcinesiologia3%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://edfisicadozero.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fedfisicadozero.com.br%2Fcinesiologia3%2F&#038;format=xml" />
+<style id='wp-img-auto-sizes-contain-inline-css'>
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link data-minify="1" rel='stylesheet' id='hfe-widgets-style-css' href='https://edfisicadozero.com.br/wp-content/cache/min/1/wp-content/plugins/header-footer-elementor/inc/widgets-css/frontend.css?ver=1756393502' media='all' />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<link data-minify="1" rel='stylesheet' id='hfe-style-css' href='https://edfisicadozero.com.br/wp-content/cache/min/1/wp-content/plugins/header-footer-elementor/assets/css/header-footer-elementor.css?ver=1756393503' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=3.24.1' media='all' />
+<link data-minify="1" rel='stylesheet' id='swiper-css' href='https://edfisicadozero.com.br/wp-content/cache/min/1/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css?ver=1756393503' media='all' />
+<link rel='stylesheet' id='e-swiper-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/conditionals/e-swiper.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='elementor-post-5-css' href='https://edfisicadozero.com.br/wp-content/uploads/elementor/css/post-5.css?ver=1700679607' media='all' />
+<link rel='stylesheet' id='elementor-pro-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor-pro/assets/css/frontend.min.css?ver=3.22.0' media='all' />
+<link data-minify="1" rel='stylesheet' id='font-awesome-5-all-css' href='https://edfisicadozero.com.br/wp-content/cache/min/1/wp-content/plugins/elementor/assets/lib/font-awesome/css/all.min.css?ver=1756393503' media='all' />
+<link rel='stylesheet' id='font-awesome-4-shim-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/v4-shims.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='elementor-global-css' href='https://edfisicadozero.com.br/wp-content/uploads/elementor/css/global.css?ver=1700679608' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='widget-text-editor-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-text-editor.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='widget-icon-box-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-icon-box.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='e-animation-fadeIn-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='widget-image-carousel-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-image-carousel.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='widget-accordion-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-accordion.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='e-animation-grow-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-grow.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='widget-icon-list-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='elementor-post-3753-css' href='https://edfisicadozero.com.br/wp-content/uploads/elementor/css/post-3753.css?ver=1756250503' media='all' />
+<link rel='stylesheet' id='widget-social-icons-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='e-apple-webkit-css' href='https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css?ver=3.24.1' media='all' />
+<link rel='stylesheet' id='elementor-post-16-css' href='https://edfisicadozero.com.br/wp-content/uploads/elementor/css/post-16.css?ver=1747697235' media='all' />
+<link rel='stylesheet' id='elementor-post-49-css' href='https://edfisicadozero.com.br/wp-content/uploads/elementor/css/post-49.css?ver=1747699706' media='all' />
+<link rel='stylesheet' id='hello-elementor-css' href='https://edfisicadozero.com.br/wp-content/themes/hello-elementor/style.min.css?ver=2.7.1' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://edfisicadozero.com.br/wp-content/themes/hello-elementor/theme.min.css?ver=2.7.1' media='all' />
+<style id='rocket-lazyload-inline-css'>
+.rll-youtube-player{position:relative;padding-bottom:56.23%;height:0;overflow:hidden;max-width:100%;}.rll-youtube-player:focus-within{outline: 2px solid currentColor;outline-offset: 5px;}.rll-youtube-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;z-index:100;background:0 0}.rll-youtube-player img{bottom:0;display:block;left:0;margin:auto;max-width:100%;width:100%;position:absolute;right:0;top:0;border:none;height:auto;-webkit-transition:.4s all;-moz-transition:.4s all;transition:.4s all}.rll-youtube-player img:hover{-webkit-filter:brightness(75%)}.rll-youtube-player .play{height:100%;width:100%;left:0;top:0;position:absolute;background:url(https://edfisicadozero.com.br/wp-content/plugins/wp-rocket/assets/img/youtube.png) no-repeat center;background-color: transparent !important;cursor:pointer;border:none;}
+/*# sourceURL=rocket-lazyload-inline-css */
+</style>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/js/v4-shims.min.js?ver=3.24.1" id="font-awesome-4-shim-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/pixelyoursite-pro/dist/scripts/js.cookie-2.1.3.min.js?ver=2.1.3" id="js-cookie-pys-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/pixelyoursite-pro/dist/scripts/jquery.bind-first-0.2.3.min.js?ver=6.9" id="jquery-bind-first-js" defer></script>
+<script id="pys-js-extra">
+var pysOptions = {"staticEvents":{"facebook":{"init_event":[{"delay":0,"type":"static","name":"PageView","eventID":"5b3715ad-21dd-4bd5-8534-e7f35a352ecf","pixelIds":["270679308708411"],"params":{"page_title":"Cinesiologia3","post_type":"page","post_id":3753,"plugin":"PixelYourSite","event_url":"edfisicadozero.com.br/cinesiologia3/","user_role":"guest"},"e_id":"init_event","ids":[],"hasTimeWindow":false,"timeWindow":0,"woo_order":"","edd_order":""}]}},"dynamicEvents":[],"triggerEvents":[],"triggerEventTypes":[],"facebook":{"pixelIds":["270679308708411"],"advancedMatchingEnabled":true,"advancedMatching":[],"removeMetadata":false,"wooVariableAsSimple":false,"serverApiEnabled":true,"wooCRSendFromServer":false,"send_external_id":true},"debug":"","siteUrl":"https://edfisicadozero.com.br","ajaxUrl":"https://edfisicadozero.com.br/wp-admin/admin-ajax.php","ajax_event":"5499ffc177","trackUTMs":"1","trackTrafficSource":"1","user_id":"0","enable_lading_page_param":"1","cookie_duration":"7","enable_event_day_param":"1","enable_event_month_param":"1","enable_event_time_param":"1","enable_remove_target_url_param":"1","enable_remove_download_url_param":"1","visit_data_model":"first_visit","last_visit_duration":"60","enable_auto_save_advance_matching":"1","advance_matching_fn_names":["first_name","first-name","first name","name"],"advance_matching_ln_names":["last_name","last-name","last name"],"advance_matching_tel_names":["phone","tel"],"enable_success_send_form":"","enable_automatic_events":"","enable_event_video":"1","ajaxForServerEvent":"1","send_external_id":"1","external_id_expire":"180","google_consent_mode":"1","gdpr":{"ajax_enabled":false,"all_disabled_by_api":false,"facebook_disabled_by_api":false,"tiktok_disabled_by_api":false,"analytics_disabled_by_api":false,"google_ads_disabled_by_api":false,"pinterest_disabled_by_api":false,"bing_disabled_by_api":false,"externalID_disabled_by_api":false,"facebook_prior_consent_enabled":true,"tiktok_prior_consent_enabled":true,"analytics_prior_consent_enabled":true,"google_ads_prior_consent_enabled":true,"pinterest_prior_consent_enabled":true,"bing_prior_consent_enabled":true,"cookiebot_integration_enabled":false,"cookiebot_facebook_consent_category":"marketing","cookiebot_tiktok_consent_category":"marketing","cookiebot_analytics_consent_category":"statistics","cookiebot_google_ads_consent_category":"marketing","cookiebot_pinterest_consent_category":"marketing","cookiebot_bing_consent_category":"marketing","cookie_notice_integration_enabled":false,"cookie_law_info_integration_enabled":false,"real_cookie_banner_integration_enabled":false,"consent_magic_integration_enabled":false,"analytics_storage":{"enabled":true,"value":"granted","filter":false},"ad_storage":{"enabled":true,"value":"granted","filter":false},"ad_user_data":{"enabled":true,"value":"granted","filter":false},"ad_personalization":{"enabled":true,"value":"granted","filter":false}},"cookie":{"disabled_all_cookie":false,"disabled_start_session_cookie":false,"disabled_advanced_form_data_cookie":false,"disabled_landing_page_cookie":false,"disabled_first_visit_cookie":false,"disabled_trafficsource_cookie":false,"disabled_utmTerms_cookie":false,"disabled_utmId_cookie":false},"tracking_analytics":{"TrafficSource":"direct","TrafficLanding":"https://edfisicadozero.com.br/cinesiologia3/","TrafficUtms":[],"TrafficUtmsId":[]},"automatic":{"enable_youtube":true,"enable_vimeo":true,"enable_video":true},"woo":{"enabled":false},"edd":{"enabled":false}};
+//# sourceURL=pys-js-extra
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://edfisicadozero.com.br/wp-content/cache/min/1/wp-content/plugins/pixelyoursite-pro/dist/scripts/public.js?ver=1756393503" id="pys-js" defer></script>
+<link rel="https://api.w.org/" href="https://edfisicadozero.com.br/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://edfisicadozero.com.br/wp-json/wp/v2/pages/3753" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://edfisicadozero.com.br/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.9" />
+<link rel='shortlink' href='https://edfisicadozero.com.br/?p=3753' />
+<meta name="generator" content="Elementor 3.24.1; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+<!-- Google Tag Manager -->
+<script type="rocketlazyloadscript">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KS3XVKJP');</script>
+<!-- End Google Tag Manager -->
+<script type="rocketlazyloadscript">
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+
+  ttq.load('CJVPL0RC77UDO397JO4G');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://edfisicadozero.com.br/wp-content/uploads/2023/05/Copia-de-Copia-de-ed.fisica-construcao-logo-3-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://edfisicadozero.com.br/wp-content/uploads/2023/05/Copia-de-Copia-de-ed.fisica-construcao-logo-3-230x230.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://edfisicadozero.com.br/wp-content/uploads/2023/05/Copia-de-Copia-de-ed.fisica-construcao-logo-3-230x230.png" />
+<meta name="msapplication-TileImage" content="https://edfisicadozero.com.br/wp-content/uploads/2023/05/Copia-de-Copia-de-ed.fisica-construcao-logo-3.png" />
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /><style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+</head>
+<body class="wp-singular page-template page-template-elementor_canvas page page-id-3753 wp-theme-hello-elementor ehf-header ehf-footer ehf-template-hello-elementor ehf-stylesheet-hello-elementor elementor-default elementor-template-canvas elementor-kit-5 elementor-page elementor-page-3753">
+	<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KS3XVKJP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+		<div data-elementor-type="wp-page" data-elementor-id="3753" class="elementor elementor-3753" data-elementor-post-type="page">
+				<div class="elementor-element elementor-element-3935f0f e-flex e-con-boxed e-con e-parent" data-id="3935f0f" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-41f498c e-con-full e-flex e-con e-child" data-id="41f498c" data-element_type="container">
+				<div class="elementor-element elementor-element-0597ccf elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="0597ccf" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+													<img fetchpriority="high" decoding="async" width="1080" height="1350" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201080%201350'%3E%3C/svg%3E" class="attachment-full size-full wp-image-3718" alt="" data-lazy-srcset="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp 1080w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123-240x300.webp 240w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123-819x1024.webp 819w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123-768x960.webp 768w" data-lazy-sizes="(max-width: 1080px) 100vw, 1080px" data-lazy-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp" /><noscript><img fetchpriority="high" decoding="async" width="1080" height="1350" src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp" class="attachment-full size-full wp-image-3718" alt="" srcset="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123.webp 1080w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123-240x300.webp 240w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123-819x1024.webp 819w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-07T200945.123-768x960.webp 768w" sizes="(max-width: 1080px) 100vw, 1080px" /></noscript>													</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-5161022 e-flex e-con-boxed e-con e-child" data-id="5161022" data-element_type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-96b2c78 elementor-widget__width-initial elementor-widget elementor-widget-text-editor" data-id="96b2c78" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>E-BOOK CINESIOLOGIA DA  MUSCULAÇÃO</p>						</div>
+				</div>
+				<div class="elementor-element elementor-element-5c50b13 elementor-widget__width-initial elementor-widget elementor-widget-heading" data-id="5c50b13" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">SEJA REFERÊNCIA! DESVENDE OS FUNDAMENTOS DA CINESIOLOGIA E DOMINE + DE 140 EXERCÍCIOS
+</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-221730e elementor-widget elementor-widget-text-editor" data-id="221730e" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p><span style="color: #ff0000;"><strong>Mergulhe em um conteúdo rico e abrangente que descomplica a cinesiologia.</strong></span> Desde ilustrações detalhadas até análises aprofundadas, este ebook é essencial para quem deseja <span style="color: #ffffff;"><strong>elevar seu posicionamento profissional ao próximo nível. </strong></span></p>						</div>
+				</div>
+					</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-3f818dd e-flex e-con-boxed e-con e-parent" data-id="3f818dd" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-b0786f2 elementor-widget elementor-widget-heading" data-id="b0786f2" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">SAIBA O QUE VOCÊ IRÁ APRENDER COM O MATERIAL</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-ce6e128 elementor-position-left elementor-vertical-align-middle elementor-view-default elementor-mobile-position-top elementor-widget elementor-widget-icon-box" data-id="ce6e128" data-element_type="widget" data-widget_type="icon-box.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-icon-box-wrapper">
+
+						<div class="elementor-icon-box-icon">
+				<span  class="elementor-icon elementor-animation-">
+				<svg xmlns="http://www.w3.org/2000/svg" id="Capa_1" height="512" viewBox="0 0 512 512" width="512"><g><path d="m129.974 230.424h252.05v51.153h-252.05z" fill="#e4eaf8" transform="matrix(.707 -.707 .707 .707 -106.04 256)"></path><path d="m139.115 252.493h252.05v25.298h-252.05z" fill="#cbd9f8" transform="matrix(.707 -.707 .707 .707 -109.826 265.141)"></path><path d="m337.409 210.762-36.171-36.171-10.927 10.927h.001l36.17 36.17z" fill="#464655"></path><path d="m221.687 326.484-36.171-36.171-10.927 10.927 36.171 36.171z" fill="#464655"></path><g><path d="m439.143 48.743 25.8-25.8c3.124-3.124 8.19-3.124 11.314 0l12.8 12.8c3.124 3.124 3.124 8.189 0 11.314l-25.8 25.8z" fill="#e4eaf8"></path><path d="m488.886 35.572-12.458-12.458c-3.218-3.219-8.437-3.219-11.655 0l-6.02 6.02 6.438 6.438c3.219 3.219 3.219 8.437 0 11.656l-13.781 13.781 11.848 11.848 25.629-25.629c3.218-3.219 3.218-8.437-.001-11.656z" fill="#cbd9f8"></path><path d="m381.534 34.011 17.468-17.468c6.248-6.248 16.379-6.248 22.627 0l73.828 73.828c6.248 6.248 6.248 16.379 0 22.627l-17.468 17.468z" fill="#464655"></path><path d="m495.115 90.029-73.144-73.144c-6.437-6.437-16.874-6.437-23.311 0l-.297.297 72.847 72.847c6.437 6.437 6.437 16.874 0 23.311l-5.173 5.173 11.953 11.953 17.126-17.126c6.436-6.437 6.436-16.874-.001-23.311z" fill="#3c3c4d"></path></g><path d="m48.743 439.143-25.8 25.8c-3.124 3.124-3.124 8.19 0 11.314l12.8 12.8c3.124 3.124 8.189 3.124 11.314 0l25.8-25.8z" fill="#e4eaf8"></path><path d="m35.369 477.051c-3.137 3.137-8.168 3.207-11.401.23l11.605 11.605c3.219 3.219 8.437 3.219 11.656 0l25.629-25.629-11.848-11.848z" fill="#cbd9f8"></path><path d="m34.012 381.533-17.468 17.468c-6.248 6.248-6.248 16.379 0 22.627l73.828 73.828c6.248 6.248 16.379 6.248 22.627 0l17.468-17.468z" fill="#464655"></path><path d="m101.438 483.345c-6.021 6.021-15.539 6.408-22.013 1.166l10.604 10.604c6.437 6.437 16.874 6.437 23.311 0l17.126-17.126-11.836-11.836z" fill="#3c3c4d"></path><g><path d="m439.143 48.743 25.8-25.8c3.124-3.124 8.19-3.124 11.314 0l12.8 12.8c3.124 3.124 3.124 8.189 0 11.314l-25.8 25.8z" fill="#e4eaf8"></path><path d="m488.886 35.572-12.458-12.458c-3.218-3.219-8.437-3.219-11.655 0l-6.02 6.02 6.438 6.438c3.219 3.219 3.219 8.437 0 11.656l-13.781 13.781 11.848 11.848 25.629-25.629c3.218-3.219 3.218-8.437-.001-11.656z" fill="#cbd9f8"></path><path d="m507.172 150.314-145.486-145.486c-6.437-6.437-16.874-6.437-23.311 0l-30.744 30.744c-2.262 2.262-2.934 5.51-2.018 8.359.253.787-.492 1.533-1.279 1.279-2.849-.916-6.097-.244-8.359 2.018l-30.744 30.744c-6.437 6.437-6.437 16.874 0 23.311l145.486 145.486c6.437 6.437 16.874 6.437 23.311 0l30.744-30.744c2.262-2.261 2.934-5.51 2.018-8.359-.253-.787.492-1.533 1.279-1.279 2.849.916 6.097.244 8.359-2.018l30.744-30.745c6.437-6.436 6.437-16.873 0-23.31z" fill="#ff507d"></path><path d="m381.534 34.011 17.468-17.468c6.248-6.248 16.379-6.248 22.627 0l73.828 73.828c6.248 6.248 6.248 16.379 0 22.627l-17.468 17.468z" fill="#464655"></path><path d="m495.115 90.029-73.144-73.144c-6.437-6.437-16.874-6.437-23.311 0l-.297.297 72.847 72.847c6.437 6.437 6.437 16.874 0 23.311l-5.173 5.173 11.953 11.953 17.126-17.126c6.436-6.437 6.436-16.874-.001-23.311z" fill="#3c3c4d"></path><g fill="#d23c69"><path d="m507.172 150.314-145.486-145.486c-6.437-6.437-16.874-6.437-23.311 0l-.192.192 145.294 145.294c6.437 6.437 6.437 16.874 0 23.311l-72.952 72.952.192.192c6.437 6.437 16.874 6.437 23.311 0l30.744-30.744c2.262-2.261 2.934-5.51 2.018-8.359-.253-.787.492-1.533 1.279-1.279 2.849.916 6.097.244 8.359-2.018l30.744-30.745c6.437-6.436 6.437-16.873 0-23.31z"></path><path d="m307.292 35.962c-1.973 2.236-2.545 5.276-1.679 7.968.253.788-.492 1.533-1.279 1.279-2.693-.866-5.733-.294-7.969 1.679l168.745 168.745c1.973-2.236 2.545-5.276 1.679-7.969-.253-.787.492-1.533 1.279-1.279 2.693.866 5.733.294 7.969-1.679z"></path></g></g><path d="m507.172 150.314-145.486-145.486c-6.437-6.437-16.874-6.437-23.311 0l-30.744 30.744c-2.262 2.262-2.934 5.51-2.018 8.359.253.787-.492 1.533-1.279 1.279-2.849-.916-6.097-.244-8.359 2.018l-30.744 30.744c-6.437 6.437-6.437 16.874 0 23.311l145.486 145.486c6.437 6.437 16.874 6.437 23.311 0l30.744-30.744c2.262-2.261 2.934-5.51 2.018-8.359-.253-.787.492-1.533 1.279-1.279 2.849.916 6.097.244 8.359-2.018l30.744-30.745c6.437-6.436 6.437-16.873 0-23.31z" fill="#ff507d"></path><path d="m507.172 150.314-145.486-145.486c-6.437-6.437-16.874-6.437-23.311 0l-.192.192 145.294 145.294c6.437 6.437 6.437 16.874 0 23.311l-72.952 72.952.192.192c6.437 6.437 16.874 6.437 23.311 0l30.744-30.744c2.262-2.261 2.934-5.51 2.018-8.359-.253-.787.492-1.533 1.279-1.279 2.849.916 6.097.244 8.359-2.018l30.744-30.745c6.437-6.436 6.437-16.873 0-23.31z" fill="#d23c69"></path><path d="m307.292 35.962c-1.973 2.236-2.545 5.276-1.679 7.968.253.788-.492 1.533-1.279 1.279-2.693-.866-5.733-.294-7.969 1.679l168.745 168.745c1.973-2.236 2.545-5.276 1.679-7.969-.253-.787.492-1.533 1.279-1.279 2.693.866 5.733.294 7.969-1.679z" fill="#d23c69"></path><path d="m246.769 410.717-145.486-145.486c-6.437-6.437-16.874-6.437-23.311 0l-30.744 30.744c-2.262 2.262-2.934 5.51-2.018 8.359.253.787-.492 1.533-1.279 1.279-2.849-.917-6.097-.244-8.359 2.018l-30.744 30.744c-6.437 6.437-6.437 16.874 0 23.311l145.486 145.486c6.437 6.437 16.874 6.437 23.311 0l30.744-30.744c2.261-2.262 2.934-5.51 2.017-8.359-.253-.787.492-1.533 1.279-1.279 2.849.916 6.097.244 8.359-2.017l30.744-30.744c6.438-6.438 6.438-16.875.001-23.312z" fill="#ff507d"></path><g fill="#d23c69"><path d="m246.769 410.717-145.486-145.486c-6.437-6.437-16.874-6.437-23.311 0l-.192.192 145.294 145.294c6.437 6.437 6.437 16.874 0 23.311l-72.952 72.952.192.192c6.437 6.437 16.874 6.437 23.311 0l30.744-30.744c2.261-2.262 2.934-5.51 2.017-8.359-.253-.787.492-1.532 1.279-1.279 2.849.917 6.097.244 8.359-2.017l30.744-30.744c6.438-6.438 6.438-16.875.001-23.312z"></path><path d="m46.889 296.366c-1.973 2.236-2.545 5.276-1.679 7.969.253.788-.492 1.533-1.279 1.279-2.693-.866-5.733-.294-7.969 1.679l168.745 168.745c1.973-2.236 2.545-5.276 1.679-7.969-.253-.787.492-1.532 1.279-1.279 2.693.866 5.733.294 7.969-1.679z"></path></g></g></svg>				</span>
+			</div>
+			
+						<div class="elementor-icon-box-content">
+
+									<h3 class="elementor-icon-box-title">
+						<span  >
+							Análise Detalhada dos Exercícios						</span>
+					</h3>
+				
+									<p class="elementor-icon-box-description">
+						São mais de 140 exercícios com análise completa e detalhada para elevar seu nível de entendimento sobre musculação.					</p>
+				
+			</div>
+			
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-5cc9344 elementor-position-left elementor-vertical-align-middle animated-slow elementor-view-default elementor-mobile-position-top elementor-invisible elementor-widget elementor-widget-icon-box" data-id="5cc9344" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="icon-box.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-icon-box-wrapper">
+
+						<div class="elementor-icon-box-icon">
+				<span  class="elementor-icon elementor-animation-">
+				<svg xmlns="http://www.w3.org/2000/svg" id="Filled" height="512" viewBox="0 0 512 512" width="512"><path d="m488 272v184h-72c0 2.8-.36 5.51-1.04 8.1-3.58 13.75-16.09 23.9-30.96 23.9h-192l-12.69-3.52-16.69-4.64h-.01l-38.82-10.79h-.01l-75.78-21.05-24-96 7.62-11.59 22.72-34.58 121.33-184.62 18.07-27.51 14.26-21.7 7.15-3.58h.01l88.84-44.42 50.34 50.34 11.32 11.32 10.34 10.34c8 8 8 24 0 32l-32 32-40 8-80-16-1.5 20.03-3.92 52.4-1.65 21.92v.01l-.93 12.45c0 30.21-9.67 58.73-26.5 82.09-10.15 14.07-22.89 26.27-37.69 35.82-2.85 1.84-5.77 3.58-8.76 5.22 4.65-2.05 9.25-4.07 13.81-6.05h.02c40.42-17.58 77.7-31.89 123.12-31.89l29.17 4.17 18.91 2.7 7.92 1.13c0-1.46.04-2.92.12-4.36.06-1.22.16-2.43.27-3.64.03-.27.06-.54.09-.81.62-5.68 1.84-11.17 3.59-16.43v-.01c.3-.91.61-1.8.95-2.69 2.53-6.8 5.96-13.16 10.15-18.94 14.54-20.07 38.16-33.12 64.83-33.12z" fill="#ff9494"></path><g fill="#ed6f6d"><path d="m216 232-8 80-40 56-40 24z"></path><path d="m352 352h136v32h-112z"></path><path d="m488 320v-40l-144 40-8 16z"></path><path d="m472 392-192-16-152 8-16 24h360z"></path><path d="m192 112-80 288-32-48z"></path><path d="m168 432c8 0 48 8 48 8l16 48h-40z"></path><path d="m312 488 8-16 96-16-24 32z"></path><path d="m48 320-24 32 24 96 112 32-96-80z"></path></g><path d="m488 264h-72c-45.432 0-82.933 34.607-87.527 78.844l-47.341-6.764c-.375-.054-.753-.08-1.131-.08-33.216 0-61.811 7.227-90.353 17.826 21.636-25.967 34.28-59.196 34.352-94.716l7.302-97.491 71.129 14.226c1.035.207 2.103.207 3.138 0l40-8c1.549-.31 2.971-1.071 4.088-2.188l32-32c11.132-11.133 11.132-32.182 0-43.314l-72-72c-2.434-2.434-6.153-3.038-9.234-1.498l-96 48c-1.261.631-2.333 1.583-3.108 2.762l-184 280c-1.228 1.868-1.618 4.165-1.076 6.334l24 96c.699 2.794 2.845 4.997 5.62 5.768l144 40c.697.193 1.417.292 2.141.292h192c19.316 0 35.479-13.765 39.196-32h64.804c4.418 0 8-3.582 8-8v-184.001c0-4.418-3.582-8-8-8zm-72 16h42.11l-98.55 27.375c13.199-16.658 33.585-27.375 56.44-27.375zm-136.563 72.001 51.614 7.374c5.763 3.652 13.412 8.192 22.315 12.715-26.3-2.438-54.151-4.09-81.366-4.09-34.305 0-62.557 1.71-85.1 4.026 29.769-11.68 58.912-19.933 92.537-20.025zm-157.045 47.999c-.117-.081-.251-.177-.378-.266.172-.045.345-.087.516-.144.468-.156 47.943-15.59 149.47-15.59 63.153 0 129.897 9.055 171.805 16zm305.297 16c-54.626 6.965-132.956 16-171.689 16-62.347 0-133.553-15.651-134.265-15.81-.055-.013-.111-.024-.166-.035l-.777-.155zm-283.558-43.897 63.817-110.229c-1.051 45.876-25.58 87.145-63.817 110.229zm66.335-146.51-69.346 119.779 10.783-39.21 61.244-116.364zm4.302-148.033 87.652-43.826 46.267 46.266-28.687 28.687-20.687-20.687 10.343-10.343c1.448-1.448 2.344-3.448 2.344-5.657 0-4.418-3.582-8-8-8-2.209 0-4.209.895-5.657 2.343l-16 16c-3.125 3.125-3.125 8.189 0 11.314l32 32c3.124 3.123 8.189 3.123 11.313 0l34.344-34.344 10.343 10.344c4.833 4.833 4.833 15.853 0 20.686l-30.288 30.288-36.055 7.211-78.431-15.687c-2.247-.45-4.58.087-6.406 1.473-.943.716-1.699 1.625-2.238 2.649l-.004-.002-45.233 85.943zm-77.833 222.687-.015.028.006.003-24.64 89.601.007.006c-.126.458-.212.927-.255 1.404-9.423-9.448-20.281-25.281-16.193-45.719 4.422-22.109 43.988-110.189 80.257-187.749zm-63.932-8.25 78.919-120.094c-31.451 67.802-67.232 147.854-71.766 170.527-9.002 45.011 33.898 71.331 35.729 72.43.164.098.338.174.508.26l-31.993-6.398c-3.708-4.802-12.94-17.907-18.781-36.16-8.46-26.439-5.397-55.348 7.384-80.565zm-18.372 149.542-22.019-88.077 12.176-18.529c-.916 16.34 1.877 30.894 5.593 42.506 8.409 26.278 22.982 43.125 23.599 43.829.395.451.85.834 1.329 1.182l-.015.02 55.193 40.141zm111.787 31.052-54.481-42.045 6.412 1.282c1.942.43 19.227 4.206 43.737 8 1.879 5.597 5.198 14.628 9.758 23.75 2.339 4.677 4.744 8.852 7.212 12.524zm41.582 7.409c-9.849 0-21.034-19.454-28.044-37.603 8.92 1.182 18.409 2.285 28.188 3.194.209 4.853.718 12.248 1.964 19.724.946 5.678 2.203 10.574 3.762 14.685zm32.979 0h-8.883c-1.123-.652-4.502-5.426-6.564-19.614-.719-4.947-1.1-9.785-1.303-13.508 10.548.702 21.246 1.122 31.771 1.122 5.209 0 11.077-.155 17.461-.438-18.434 8.913-29.316 19.78-32.482 32.438zm143.021 0h-58.684c7.615-2.903 19.533-6.26 38.155-9.488 16.397-2.842 32.691-4.657 42.82-5.635-3.537 8.851-12.193 15.123-22.291 15.123zm96-32-64.57.021c-1.161.083-28.744 2.088-56.836 7.104-35.111 6.269-54.441 14.125-60.492 24.875h-40.025c9.167-17.381 48.427-31.718 110.849-40.053 46.143-6.161 92.829-7.546 111.075-7.857v15.91zm0-72h-56c-23.238 0-46.806-8.118-64.213-16h120.213zm0-32h-135.545c.036-.321.082-.638.122-.958l135.423-14.162zm0-31.16-131.693 14.633c.049-.136.099-.272.15-.407l131.543-36.541z"></path></svg>				</span>
+			</div>
+			
+						<div class="elementor-icon-box-content">
+
+									<h3 class="elementor-icon-box-title">
+						<span  >
+							Recrutamento Muscular						</span>
+					</h3>
+				
+									<p class="elementor-icon-box-description">
+						Deixe de lado as abordagens genéricas sobre recrutamento muscular. Aqui, para cada exercício, você aprenderá sobre os músculos primários, secundários e estabilizadores, além de uma análise detalhada de todos os movimentos articulares.					</p>
+				
+			</div>
+			
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-eeb6e8f elementor-position-left elementor-vertical-align-middle animated-slow elementor-view-default elementor-mobile-position-top elementor-invisible elementor-widget elementor-widget-icon-box" data-id="eeb6e8f" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="icon-box.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-icon-box-wrapper">
+
+						<div class="elementor-icon-box-icon">
+				<span  class="elementor-icon elementor-animation-">
+				<svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" height="512" viewBox="0 0 480.004 480.004" width="512"><path d="m404.553 8.002c-2.531 0-4.915 1.204-6.42 3.239-71.07 96.056-173.094-1.834-280.909 105.981-107.816 107.815-9.927 209.838-105.983 280.908-2.034 1.505-3.238 3.889-3.238 6.42v59.452c0 4.418 3.582 8 8 8h59.452c2.531 0 4.915-1.203 6.42-3.238 71.07-96.056 173.093 1.833 280.908-105.983s9.926-209.838 105.982-280.908c2.034-1.505 3.238-3.889 3.238-6.42v-59.451c0-4.418-3.582-8-8-8z" fill="#ff6d7a"></path><path d="m472.003 16.002c0 6.588-3.233 12.753-8.634 16.525-79.486 55.514-147.923 37.081-270.286 159.444-122.839 122.83-103.777 191.325-160.077 271.202-3.897 5.529-10.238 8.829-17.003 8.829-4.418 0-8-3.582-8-8v-59.452c0-2.531 1.203-4.915 3.238-6.42 96.056-71.07-1.833-173.093 105.983-280.909 107.82-107.82 209.839-9.931 280.909-105.981 1.5-2.04 3.89-3.239 6.42-3.239h59.451c4.418.001 7.999 3.583 7.999 8.001z" fill="#ff8c95"></path><path d="m158.683 158.682c-94.48 94.49-36.28 179.23-84.52 247.16 67.912-48.259 152.65 9.98 247.16-84.52 94.494-94.504 36.273-179.28 84.52-247.16-67.93 48.24-152.67-9.96-247.16 84.52z" fill="#ff8c95"></path><path d="m78.933 401.072c61-47.24 112.36-26.09 204.2-117.94 91.85-91.84 70.7-143.2 117.94-204.2l1.55.03c-42.38 67.11 10.97 150.08-81.3 242.36-92.28 92.27-175.25 38.92-242.36 81.3z" fill="#ff6d7a"></path><path d="m401.073 78.932-322.14 322.14c47.24-61 26.09-112.36 117.94-204.2 91.84-91.85 143.2-70.7 204.2-117.94z" fill="#ff6d7a"></path><g><path d="m122.885 122.884c53.115-53.115 103.73-54.147 152.677-55.145 48.403-.985 94.122-1.917 131.453-55.144 2.537-3.617 1.661-8.606-1.956-11.144s-8.607-1.661-11.144 1.956c-67.64 96.44-171.053-3.13-282.344 108.161-111.153 111.155-11.792 214.757-108.161 282.346-6.396 4.486-3.188 14.551 4.601 14.551 1.586 0 3.189-.471 4.587-1.451 53.226-37.331 54.158-83.05 55.144-131.453.996-48.948 2.027-99.562 55.143-152.677z"></path><path d="m80.689 410.471c.494-.695.966-1.394 1.44-2.091.591-.259 1.168-.567 1.7-.979 59.14-45.803 111.93-25.573 204.965-118.607 56.679-56.679 71.49-98.817 84.557-135.995.725-2.063 1.447-4.117 2.173-6.162-4.171 53.737.729 108.437-59.859 169.026-41.216 41.216-79.951 51.16-109.092 55.219-4.376.609-7.43 4.651-6.82 9.027.606 4.356 4.626 7.429 9.027 6.82 31.615-4.403 73.62-15.174 118.199-59.752 96.712-96.712 39.379-183.395 85.385-248.18 2.559-3.603 1.712-8.597-1.891-11.154-3.603-2.558-8.597-1.711-11.154 1.891-.486.685-.952 1.373-1.418 2.06-.602.261-1.181.593-1.721 1.01-59.14 45.803-111.93 25.573-204.965 118.607-22.597 22.598-40.164 44.454-53.705 66.819-2.289 3.779-1.08 8.698 2.7 10.987 3.782 2.289 8.699 1.078 10.987-2.7 12.866-21.251 29.657-42.117 51.332-63.792 75.836-75.836 122.152-72.438 173.05-98.097-25.711 51.001-22.208 97.161-98.097 173.05-65.45 65.45-108.239 71.572-152.725 89.085l210.712-210.711c3.125-3.125 3.125-8.189 0-11.314-3.123-3.122-8.188-3.123-11.313 0l-225.006 225.002c15.465-62.29-10.107-129.899 65.192-205.199 44.324-44.324 86.19-53.579 124.83-56.978 4.401-.388 7.655-4.27 7.268-8.671-.387-4.4-4.271-7.653-8.67-7.268-41.65 3.663-86.8 13.662-134.741 61.602-96.712 96.712-39.379 183.395-85.385 248.18-2.559 3.603-1.712 8.597 1.891 11.154 3.61 2.565 8.601 1.706 11.154-1.889z"></path><path d="m478.553 74.946c-2.537-3.616-7.525-4.493-11.144-1.956-53.226 37.331-54.158 83.05-55.144 131.453-.997 48.947-2.028 99.562-55.144 152.677s-103.73 54.146-152.678 55.145c-48.403.985-94.122 1.917-131.453 55.144-2.537 3.617-1.661 8.606 1.956 11.144 3.638 2.551 8.621 1.641 11.144-1.956 67.64-96.44 171.053 3.13 282.344-108.161 111.154-111.155 11.794-214.757 108.163-282.346 3.617-2.537 4.493-7.527 1.956-11.144z"></path></g></svg>				</span>
+			</div>
+			
+						<div class="elementor-icon-box-content">
+
+									<h3 class="elementor-icon-box-title">
+						<span  >
+							Anatomia Muscular						</span>
+					</h3>
+				
+									<p class="elementor-icon-box-description">
+						Explore a anatomia dos principais grupos musculares através de ilustrações excepcionais e tabelas detalhadas que mostram a origem, inserção, inervação e ação de cada músculo, enriquecendo seu conhecimento com precisão e clareza.					</p>
+				
+			</div>
+			
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-0c5ec77 elementor-position-left elementor-vertical-align-middle animated-slow elementor-view-default elementor-mobile-position-top elementor-invisible elementor-widget elementor-widget-icon-box" data-id="0c5ec77" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="icon-box.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-icon-box-wrapper">
+
+						<div class="elementor-icon-box-icon">
+				<span  class="elementor-icon elementor-animation-">
+				<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="500" viewBox="0 0 375 374.999991" height="500" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="5d014c4bf0"><path d="M 5.796875 24.089844 L 333 24.089844 L 333 350.734375 L 5.796875 350.734375 Z M 5.796875 24.089844 " clip-rule="nonzero"></path></clipPath><clipPath id="11c8f7b060"><path d="M 142.855469 194.863281 L 187.5 194.863281 L 187.5 224.664062 L 142.855469 224.664062 Z M 142.855469 194.863281 " clip-rule="nonzero"></path></clipPath></defs><g clip-path="url(#5d014c4bf0)"><path fill="#ffffff" d="M 293.320312 283.378906 C 293.320312 298.8125 280.523438 311.613281 265.089844 311.613281 L 73.152344 311.613281 C 57.71875 311.613281 44.921875 298.8125 44.921875 283.378906 L 44.921875 91.445312 C 44.921875 76.011719 57.71875 63.210938 73.152344 63.210938 L 228.21875 63.210938 C 245.90625 48.921875 263.597656 36.503906 281.664062 26.34375 C 276.394531 24.820312 270.742188 24.089844 265.089844 24.089844 L 73.152344 24.089844 C 35.902344 24.089844 5.796875 54.195312 5.796875 91.445312 L 5.796875 283.378906 C 5.796875 320.628906 35.902344 350.734375 73.152344 350.734375 L 265.089844 350.734375 C 302.339844 350.734375 332.445312 320.628906 332.445312 283.378906 L 332.445312 142.636719 C 318.535156 156.925781 305.355469 171.214844 293.320312 186.269531 L 293.320312 283.378906 " fill-opacity="1" fill-rule="nonzero"></path></g><path fill="#ffffff" d="M 348.640625 41.394531 C 297.828125 57.941406 233.492188 102.367188 173.660156 178.742188 L 138.253906 139.617188 C 132.632812 133.585938 122.851562 133.585938 117.578125 139.617188 L 91.601562 168.582031 C 86.710938 174.234375 87.09375 182.902344 92.363281 188.140625 L 172.136719 264.546875 C 178.902344 270.964844 189.476562 269.058594 193.984375 261.183594 C 236.507812 184.015625 282.425781 126.820312 359.183594 61.339844 C 368.964844 53.050781 360.707031 37.234375 348.640625 41.394531 " fill-opacity="1" fill-rule="nonzero"></path><g clip-path="url(#11c8f7b060)"><path fill="#ffffff" d="M 142.855469 194.863281 L 187.558594 194.863281 L 187.558594 224.664062 L 142.855469 224.664062 Z M 142.855469 194.863281 " fill-opacity="1" fill-rule="nonzero"></path></g></svg>				</span>
+			</div>
+			
+						<div class="elementor-icon-box-content">
+
+									<h3 class="elementor-icon-box-title">
+						<span  >
+							Execução Correta						</span>
+					</h3>
+				
+									<p class="elementor-icon-box-description">
+						Aprenda a técnica correta de cada exercício, garantindo resultados máximos e minimizando riscos de lesão.					</p>
+				
+			</div>
+			
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-586b3f7 elementor-position-left elementor-vertical-align-middle animated-slow elementor-view-default elementor-mobile-position-top elementor-invisible elementor-widget elementor-widget-icon-box" data-id="586b3f7" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="icon-box.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-icon-box-wrapper">
+
+						<div class="elementor-icon-box-icon">
+				<span  class="elementor-icon elementor-animation-">
+				<svg xmlns="http://www.w3.org/2000/svg" height="512" viewBox="0 0 64 64" width="512"><g id="Icons"><g><g><path d="m32 58c-14.359 0-26-11.641-26-26 0-14.359 11.641-26 26-26 14.359 0 26 11.641 26 26 0 14.359-11.641 26-26 26z" fill="#fa6450"></path></g><g><path d="m10 32c0-13.686 10.576-24.894 24-25.916-.661-.05-1.326-.084-2-.084-14.359 0-26 11.641-26 26 0 14.359 11.641 26 26 26 .674 0 1.339-.034 2-.084-13.424-1.022-24-12.23-24-25.916z" fill="#dc4632"></path></g><g><path d="m32 38c-2.209 0-4-1.791-4-4v-16c0-2.209 1.791-4 4-4 2.209 0 4 1.791 4 4v16c0 2.209-1.791 4-4 4z" fill="#f0f0f0"></path></g><g><path d="m32 50c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4 2.209 0 4 1.791 4 4 0 2.209-1.791 4-4 4z" fill="#f0f0f0"></path></g></g></g></svg>				</span>
+			</div>
+			
+						<div class="elementor-icon-box-content">
+
+									<h3 class="elementor-icon-box-title">
+						<span  >
+							Erros Comuns e Como Evitá-los						</span>
+					</h3>
+				
+									<p class="elementor-icon-box-description">
+						Identifique e corrija os erros mais frequentes que podem comprometer seus resultados e segurança.					</p>
+				
+			</div>
+			
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-b6b8d7c elementor-position-left elementor-vertical-align-middle animated-slow elementor-view-default elementor-mobile-position-top elementor-invisible elementor-widget elementor-widget-icon-box" data-id="b6b8d7c" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}" data-widget_type="icon-box.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-icon-box-wrapper">
+
+						<div class="elementor-icon-box-icon">
+				<span  class="elementor-icon elementor-animation-">
+				<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="500" viewBox="0 0 375 374.999991" height="500" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="092fad787b"><path d="M 99.441406 295.585938 L 147.269531 295.585938 L 147.269531 312.132812 L 99.441406 312.132812 Z M 99.441406 295.585938 " clip-rule="nonzero"></path></clipPath><clipPath id="356a06e9da"><path d="M 58 231 L 190 231 L 190 371.996094 L 58 371.996094 Z M 58 231 " clip-rule="nonzero"></path></clipPath><clipPath id="6dc983f859"><path d="M 44.046875 3.253906 L 330.921875 3.253906 L 330.921875 290.667969 L 44.046875 290.667969 Z M 44.046875 3.253906 " clip-rule="nonzero"></path></clipPath></defs><g clip-path="url(#092fad787b)"><path fill="#b31d10" d="M 99.441406 295.585938 L 147.28125 295.585938 L 147.28125 312.132812 L 99.441406 312.132812 Z M 99.441406 295.585938 " fill-opacity="1" fill-rule="nonzero"></path></g><g clip-path="url(#356a06e9da)"><path fill="#b31d10" d="M 189.125 271.390625 L 138.222656 371.734375 L 113.175781 322.628906 L 58.753906 331.421875 L 109.65625 231.074219 L 189.125 271.390625 " fill-opacity="1" fill-rule="nonzero"></path></g><path fill="#b31d10" d="M 268.046875 231.074219 L 316.21875 332.757812 L 262.054688 322.5 L 235.6875 370.910156 L 187.515625 269.226562 L 268.046875 231.074219 " fill-opacity="1" fill-rule="nonzero"></path><g clip-path="url(#6dc983f859)"><path fill="#f66363" d="M 193.382812 5.726562 L 200.019531 12.488281 C 202.679688 15.191406 206.84375 15.742188 210.113281 13.8125 L 218.273438 9.007812 C 222.253906 6.65625 227.390625 8.03125 229.664062 12.058594 L 234.328125 20.300781 C 236.199219 23.605469 240.078125 25.214844 243.734375 24.199219 L 252.863281 21.664062 C 257.316406 20.429688 261.917969 23.085938 263.078125 27.5625 L 265.445312 36.734375 C 266.394531 40.40625 269.726562 42.964844 273.523438 42.933594 L 282.996094 42.84375 C 287.617188 42.800781 291.375 46.5625 291.335938 51.183594 L 291.246094 60.65625 C 291.214844 64.453125 293.769531 67.785156 297.445312 68.734375 L 306.617188 71.101562 C 311.09375 72.261719 313.75 76.863281 312.511719 81.316406 L 309.980469 90.445312 C 308.964844 94.101562 310.574219 97.980469 313.878906 99.851562 L 322.121094 104.511719 C 326.148438 106.789062 327.523438 111.921875 325.175781 115.90625 L 320.367188 124.0625 C 318.4375 127.335938 318.984375 131.5 321.695312 134.160156 L 328.449219 140.796875 C 331.75 144.035156 331.75 149.351562 328.449219 152.589844 L 321.695312 159.226562 C 318.984375 161.886719 318.4375 166.050781 320.367188 169.320312 L 325.175781 177.480469 C 327.523438 181.464844 326.148438 186.597656 322.121094 188.875 L 313.878906 193.535156 C 310.574219 195.40625 308.964844 199.28125 309.980469 202.941406 L 312.511719 212.070312 C 313.75 216.523438 311.09375 221.125 306.617188 222.285156 L 297.445312 224.652344 C 293.769531 225.601562 291.214844 228.933594 291.246094 232.730469 L 291.335938 242.203125 C 291.375 246.824219 287.617188 250.582031 282.996094 250.542969 L 273.523438 250.457031 C 269.726562 250.421875 266.394531 252.976562 265.445312 256.652344 L 263.078125 265.824219 C 261.917969 270.300781 257.316406 272.957031 252.863281 271.71875 L 243.734375 269.1875 C 240.078125 268.175781 236.199219 269.78125 234.328125 273.085938 L 229.664062 281.328125 C 227.390625 285.355469 222.253906 286.726562 218.273438 284.382812 L 210.113281 279.570312 C 206.84375 277.644531 202.679688 278.191406 200.019531 280.902344 L 193.382812 287.65625 C 190.144531 290.957031 184.828125 290.957031 181.585938 287.65625 L 174.953125 280.902344 C 172.292969 278.191406 168.125 277.644531 164.855469 279.570312 L 156.699219 284.382812 C 152.714844 286.726562 147.582031 285.355469 145.304688 281.328125 L 140.644531 273.085938 C 138.773438 269.78125 134.894531 268.175781 131.238281 269.1875 L 122.109375 271.71875 C 117.65625 272.957031 113.054688 270.300781 111.894531 265.824219 L 109.527344 256.652344 C 108.578125 252.976562 105.246094 250.421875 101.449219 250.457031 L 91.976562 250.542969 C 87.355469 250.582031 83.597656 246.824219 83.636719 242.203125 L 83.722656 232.730469 C 83.757812 228.933594 81.199219 225.601562 77.527344 224.652344 L 68.355469 222.285156 C 63.878906 221.125 61.222656 216.523438 62.457031 212.070312 L 64.988281 202.941406 C 66.003906 199.28125 64.398438 195.40625 61.09375 193.535156 L 52.851562 188.875 C 48.824219 186.597656 47.449219 181.464844 49.796875 177.480469 L 54.605469 169.320312 C 56.535156 166.050781 55.984375 161.886719 53.277344 159.226562 L 46.519531 152.589844 C 43.222656 149.351562 43.222656 144.035156 46.519531 140.796875 L 53.277344 134.160156 C 55.984375 131.5 56.535156 127.335938 54.605469 124.0625 L 49.796875 115.90625 C 47.449219 111.921875 48.824219 106.789062 52.851562 104.511719 L 61.09375 99.851562 C 64.398438 97.980469 66.003906 94.101562 64.988281 90.445312 L 62.457031 81.316406 C 61.222656 76.863281 63.878906 72.261719 68.355469 71.101562 L 77.527344 68.734375 C 81.199219 67.785156 83.757812 64.453125 83.722656 60.65625 L 83.636719 51.183594 C 83.597656 46.5625 87.355469 42.800781 91.976562 42.84375 L 101.449219 42.933594 C 105.246094 42.964844 108.578125 40.40625 109.527344 36.734375 L 111.894531 27.5625 C 113.054688 23.085938 117.65625 20.429688 122.109375 21.664062 L 131.238281 24.199219 C 134.894531 25.214844 138.773438 23.605469 140.644531 20.300781 L 145.304688 12.058594 C 147.582031 8.03125 152.714844 6.65625 156.699219 9.007812 L 164.855469 13.8125 C 168.125 15.742188 172.292969 15.191406 174.953125 12.488281 L 181.585938 5.726562 C 184.828125 2.429688 190.144531 2.429688 193.382812 5.726562 " fill-opacity="1" fill-rule="nonzero"></path></g><path fill="#ffffff" d="M 187.484375 40.925781 C 129.164062 40.925781 81.71875 88.375 81.71875 146.695312 C 81.71875 205.015625 129.164062 252.460938 187.484375 252.460938 C 245.808594 252.460938 293.253906 205.015625 293.253906 146.695312 C 293.253906 88.375 245.808594 40.925781 187.484375 40.925781 Z M 187.484375 255.542969 C 172.792969 255.542969 158.539062 252.664062 145.117188 246.988281 C 132.15625 241.503906 120.515625 233.65625 110.519531 223.660156 C 100.523438 213.664062 92.675781 202.023438 87.195312 189.0625 C 81.515625 175.640625 78.636719 161.386719 78.636719 146.695312 C 78.636719 132 81.515625 117.746094 87.195312 104.324219 C 92.675781 91.363281 100.523438 79.722656 110.519531 69.726562 C 120.515625 59.730469 132.15625 51.882812 145.117188 46.402344 C 158.539062 40.722656 172.792969 37.84375 187.484375 37.84375 C 202.179688 37.84375 216.433594 40.722656 229.855469 46.402344 C 242.816406 51.882812 254.457031 59.730469 264.453125 69.726562 C 274.449219 79.722656 282.292969 91.363281 287.777344 104.324219 C 293.457031 117.746094 296.335938 132 296.335938 146.695312 C 296.335938 161.386719 293.457031 175.640625 287.777344 189.0625 C 282.292969 202.023438 274.449219 213.664062 264.453125 223.660156 C 254.457031 233.65625 242.816406 241.503906 229.855469 246.988281 C 216.433594 252.664062 202.179688 255.542969 187.484375 255.542969 " fill-opacity="1" fill-rule="nonzero"></path><path fill="#ffffff" d="M 164.707031 211.242188 L 113.078125 160.421875 L 129.175781 144.066406 L 163.746094 178.097656 L 243.441406 90.003906 L 260.457031 105.398438 L 164.707031 211.242188 " fill-opacity="1" fill-rule="nonzero"></path></svg>				</span>
+			</div>
+			
+						<div class="elementor-icon-box-content">
+
+									<h3 class="elementor-icon-box-title">
+						<span  >
+							Ilustrações de Alta Qualidade						</span>
+					</h3>
+				
+									<p class="elementor-icon-box-description">
+						Visualize cada movimento através de  ilustrações detalhadas, que mostram não apenas o exercício, mas também os músculos primários e secundários em ação.					</p>
+				
+			</div>
+			
+		</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-f6d5f61 e-flex e-con-boxed e-con e-parent" data-id="f6d5f61" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-8698dea elementor-widget__width-initial elementor-widget elementor-widget-text-editor" data-id="8698dea" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p><strong>POR DENTRO DO EBOOK</strong></p>						</div>
+				</div>
+				<div class="elementor-element elementor-element-017788e elementor-widget elementor-widget-heading" data-id="017788e" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">CONFIRA UMA PRÉVIA DO CONTEÚDO</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-2370754 elementor-arrows-position-inside elementor-invisible elementor-widget elementor-widget-image-carousel" data-id="2370754" data-element_type="widget" data-settings="{&quot;slides_to_show&quot;:&quot;4&quot;,&quot;navigation&quot;:&quot;arrows&quot;,&quot;lazyload&quot;:&quot;yes&quot;,&quot;autoplay_speed&quot;:1400,&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;speed&quot;:700,&quot;autoplay&quot;:&quot;yes&quot;,&quot;pause_on_hover&quot;:&quot;yes&quot;,&quot;pause_on_interaction&quot;:&quot;yes&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;image_spacing_custom&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:20,&quot;sizes&quot;:[]},&quot;image_spacing_custom_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;image_spacing_custom_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image-carousel.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-image-carousel-wrapper swiper" dir="ltr">
+			<div class="elementor-image-carousel swiper-wrapper" aria-live="off">
+								<div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="1 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-14.webp" alt="Cópia de Manual Ilustrado de Musculação (14)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="2 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-13.webp" alt="Cópia de Manual Ilustrado de Musculação (13)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="3 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-12.webp" alt="Cópia de Manual Ilustrado de Musculação (12)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="4 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/07/2a-ed.-Cinesiologia-da-Musculacao-1.webp" alt="2ª ed. Cinesiologia da Musculação (1)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="5 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-9.webp" alt="Cópia de Manual Ilustrado de Musculação (9)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="6 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-7.webp" alt="Cópia de Manual Ilustrado de Musculação (7)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="7 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-11.webp" alt="Cópia de Manual Ilustrado de Musculação (11)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="8 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-8.webp" alt="Cópia de Manual Ilustrado de Musculação (8)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="9 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-4.webp" alt="Cópia de Manual Ilustrado de Musculação (4)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="10 de 10"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Copia-de-Manual-Ilustrado-de-Musculacao-6.webp" alt="Cópia de Manual Ilustrado de Musculação (6)" /><div class="swiper-lazy-preloader"></div></figure></div>			</div>
+												<div class="elementor-swiper-button elementor-swiper-button-prev" role="button" tabindex="0">
+						<svg aria-hidden="true" class="e-font-icon-svg e-eicon-chevron-left" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z"></path></svg>					</div>
+					<div class="elementor-swiper-button elementor-swiper-button-next" role="button" tabindex="0">
+						<svg aria-hidden="true" class="e-font-icon-svg e-eicon-chevron-right" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z"></path></svg>					</div>
+				
+									</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-bdd4b29 e-flex e-con-boxed e-con e-parent" data-id="bdd4b29" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-01b218a elementor-widget elementor-widget-heading" data-id="01b218a" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">Sumário do material</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-2e19e72 elementor-widget elementor-widget-accordion" data-id="2e19e72" data-element_type="widget" data-widget_type="accordion.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-accordion">
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4831" class="elementor-tab-title" data-tab="1" role="button" aria-controls="elementor-tab-content-4831" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 1 - Músculos e funções</a>
+					</div>
+					<div id="elementor-tab-content-4831" class="elementor-tab-content elementor-clearfix" data-tab="1" role="region" aria-labelledby="elementor-tab-title-4831"><ul><li>Ações musculares.</li><li>Funções musculares.</li><li>Músculos e funções articulares.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4832" class="elementor-tab-title" data-tab="2" role="button" aria-controls="elementor-tab-content-4832" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 2 - Terminologia e conceitos básicos</a>
+					</div>
+					<div id="elementor-tab-content-4832" class="elementor-tab-content elementor-clearfix" data-tab="2" role="region" aria-labelledby="elementor-tab-title-4832"><ul><li>Termos anatômicos de orientação e referência.</li><li>Planos de movimentos.</li><li>Eixos de rotação.</li><li>Movimentos articulares.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4833" class="elementor-tab-title" data-tab="3" role="button" aria-controls="elementor-tab-content-4833" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 3 -  Exercícios para peitoral</a>
+					</div>
+					<div id="elementor-tab-content-4833" class="elementor-tab-content elementor-clearfix" data-tab="3" role="region" aria-labelledby="elementor-tab-title-4833"><ul><li>23 Exercícios com análise completa.</li><li>Anatomia do peitoral</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4834" class="elementor-tab-title" data-tab="4" role="button" aria-controls="elementor-tab-content-4834" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 4 - Exercícios para costas e trapézio</a>
+					</div>
+					<div id="elementor-tab-content-4834" class="elementor-tab-content elementor-clearfix" data-tab="4" role="region" aria-labelledby="elementor-tab-title-4834"><ul><li>22 Exercícios com análise completa.</li><li>Anatomia dos músculos dorsais.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4835" class="elementor-tab-title" data-tab="5" role="button" aria-controls="elementor-tab-content-4835" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 5 - Exercícios para deltóides</a>
+					</div>
+					<div id="elementor-tab-content-4835" class="elementor-tab-content elementor-clearfix" data-tab="5" role="region" aria-labelledby="elementor-tab-title-4835"><ul><li>17 Exercícios com análise completa.</li><li>Anatomia dos deltóides.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4836" class="elementor-tab-title" data-tab="6" role="button" aria-controls="elementor-tab-content-4836" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 6 - Exercícios para bíceps e antebraço</a>
+					</div>
+					<div id="elementor-tab-content-4836" class="elementor-tab-content elementor-clearfix" data-tab="6" role="region" aria-labelledby="elementor-tab-title-4836"><ul><li>15 Exercícios com análise completa.</li><li>Anatomia do bíceps braquial, braquial, braquiorradial.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4837" class="elementor-tab-title" data-tab="7" role="button" aria-controls="elementor-tab-content-4837" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 7 - Exercícios para tríceps</a>
+					</div>
+					<div id="elementor-tab-content-4837" class="elementor-tab-content elementor-clearfix" data-tab="7" role="region" aria-labelledby="elementor-tab-title-4837"><ul><li>14 Exercícios com análise completa.</li><li>Anatomia do tríceps.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4838" class="elementor-tab-title" data-tab="8" role="button" aria-controls="elementor-tab-content-4838" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 8 - Exercícios para membros inferiores e perna</a>
+					</div>
+					<div id="elementor-tab-content-4838" class="elementor-tab-content elementor-clearfix" data-tab="8" role="region" aria-labelledby="elementor-tab-title-4838"><ul><li>34 Exercícios com análise completa.</li><li>Anatomia do quadríceps, isquiotibiais (posteriores de coxa, glúteos, adutores, tríceps sural.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-4839" class="elementor-tab-title" data-tab="9" role="button" aria-controls="elementor-tab-content-4839" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 9 - Exercícios para o core</a>
+					</div>
+					<div id="elementor-tab-content-4839" class="elementor-tab-content elementor-clearfix" data-tab="9" role="region" aria-labelledby="elementor-tab-title-4839"><ul><li>15 Exercícios com análise completa.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-48310" class="elementor-tab-title" data-tab="10" role="button" aria-controls="elementor-tab-content-48310" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Capítulo 10 - Conclusão</a>
+					</div>
+					<div id="elementor-tab-content-48310" class="elementor-tab-content elementor-clearfix" data-tab="10" role="region" aria-labelledby="elementor-tab-title-48310"><ul><li>Conclusão</li><li>Referências bibliográficas</li></ul></div>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-7756701 e-flex e-con-boxed e-con e-parent" data-id="7756701" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-7755fae elementor-widget elementor-widget-heading" data-id="7755fae" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">RECEBA BÔNUS EXCLUSIVOS</h2>		</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-0aa4ce4 e-flex e-con-boxed e-con e-parent" data-id="0aa4ce4" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-e2e4408 e-con-full e-flex e-con e-child" data-id="e2e4408" data-element_type="container">
+		<div class="elementor-element elementor-element-12ad855 e-con-full e-flex e-con e-child" data-id="12ad855" data-element_type="container">
+		<div class="elementor-element elementor-element-b120c28 e-con-full e-flex e-con e-child" data-id="b120c28" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+				<div class="elementor-element elementor-element-c66f6cc elementor-align-center elementor-widget-mobile__width-inherit elementor-widget elementor-widget-button" data-id="c66f6cc" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a class="elementor-button elementor-size-sm" role="button">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">BÔNUS 1</span>
+					</span>
+					</a>
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-7bb24a1 elementor-widget elementor-widget-heading" data-id="7bb24a1" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">EBOOK GUIA DE NUTRIÇÃO PARA HIPERTROFIA</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-df2f5cc elementor-widget elementor-widget-image" data-id="df2f5cc" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+													<img decoding="async" width="600" height="600" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20600'%3E%3C/svg%3E" class="attachment-full size-full wp-image-4852" alt="" data-lazy-srcset="https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11.webp 600w, https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11-150x150.webp 150w" data-lazy-sizes="(max-width: 600px) 100vw, 600px" data-lazy-src="https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11.webp" /><noscript><img decoding="async" width="600" height="600" src="https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11.webp" class="attachment-full size-full wp-image-4852" alt="" srcset="https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11.webp 600w, https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2025/04/Sem-nome-600-x-600-px-11-150x150.webp 150w" sizes="(max-width: 600px) 100vw, 600px" /></noscript>													</div>
+				</div>
+				<div class="elementor-element elementor-element-dc5139c elementor-widget elementor-widget-text-editor" data-id="dc5139c" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>DE R$<del>97,00</del> POR R$0,00</p>						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-05b7055 e-con-full e-flex e-con e-child" data-id="05b7055" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+				<div class="elementor-element elementor-element-5c75724 elementor-align-center elementor-widget-mobile__width-inherit elementor-widget elementor-widget-button" data-id="5c75724" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a class="elementor-button elementor-size-sm" role="button">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">BÔNUS 2</span>
+					</span>
+					</a>
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-9a61c18 elementor-widget elementor-widget-heading" data-id="9a61c18" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">KIT PERSONAL TRAINER</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-550f492 elementor-widget elementor-widget-image" data-id="550f492" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+													<img decoding="async" width="1080" height="1080" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201080%201080'%3E%3C/svg%3E" class="attachment-full size-full wp-image-5095" alt="" data-lazy-srcset="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome.webp 1080w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-1024x1024.webp 1024w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-150x150.webp 150w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-768x768.webp 768w" data-lazy-sizes="(max-width: 1080px) 100vw, 1080px" data-lazy-src="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome.webp" /><noscript><img decoding="async" width="1080" height="1080" src="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome.webp" class="attachment-full size-full wp-image-5095" alt="" srcset="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome.webp 1080w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-1024x1024.webp 1024w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-150x150.webp 150w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-768x768.webp 768w" sizes="(max-width: 1080px) 100vw, 1080px" /></noscript>													</div>
+				</div>
+				<div class="elementor-element elementor-element-bc1d172 elementor-widget elementor-widget-text-editor" data-id="bc1d172" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>DE R$<del>27,00</del> POR R$0,00</p>						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-042dfd4 e-con-full e-flex e-con e-child" data-id="042dfd4" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+				<div class="elementor-element elementor-element-11a66f9 elementor-align-center elementor-widget-mobile__width-inherit elementor-widget elementor-widget-button" data-id="11a66f9" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a class="elementor-button elementor-size-sm" role="button">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">BÔNUS 3</span>
+					</span>
+					</a>
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-6d764af elementor-widget elementor-widget-heading" data-id="6d764af" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">EBOOK PERSONAL TRAINER DE SUCESSO</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-1e8a26c elementor-widget elementor-widget-image" data-id="1e8a26c" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+													<img decoding="async" width="1080" height="1080" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201080%201080'%3E%3C/svg%3E" class="attachment-full size-full wp-image-5103" alt="" data-lazy-srcset="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2.webp 1080w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-1024x1024.webp 1024w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-150x150.webp 150w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-768x768.webp 768w" data-lazy-sizes="(max-width: 1080px) 100vw, 1080px" data-lazy-src="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2.webp" /><noscript><img loading="lazy" decoding="async" width="1080" height="1080" src="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2.webp" class="attachment-full size-full wp-image-5103" alt="" srcset="https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2.webp 1080w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-1024x1024.webp 1024w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-150x150.webp 150w, https://edfisicadozero.com.br/wp-content/uploads/2025/08/Design-sem-nome-2-768x768.webp 768w" sizes="(max-width: 1080px) 100vw, 1080px" /></noscript>													</div>
+				</div>
+				<div class="elementor-element elementor-element-3dded09 elementor-widget elementor-widget-text-editor" data-id="3dded09" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>DE R$<del>37,00</del> POR R$0,00</p>						</div>
+				</div>
+				</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-21d8465 e-flex e-con-boxed e-con e-parent" data-id="21d8465" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-9acb9b0 elementor-widget__width-initial elementor-widget elementor-widget-text-editor" data-id="9acb9b0" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p><strong>DEPOIMENTOS</strong></p>						</div>
+				</div>
+				<div class="elementor-element elementor-element-9078345 elementor-widget elementor-widget-heading" data-id="9078345" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">VEJA O QUE ESTÃO FALANDO SOBRE O NOSSO EBOOK</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-7eeaa2e elementor-arrows-position-inside elementor-invisible elementor-widget elementor-widget-image-carousel" data-id="7eeaa2e" data-element_type="widget" data-settings="{&quot;slides_to_show&quot;:&quot;4&quot;,&quot;navigation&quot;:&quot;arrows&quot;,&quot;lazyload&quot;:&quot;yes&quot;,&quot;autoplay_speed&quot;:1700,&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;speed&quot;:800,&quot;autoplay&quot;:&quot;yes&quot;,&quot;pause_on_hover&quot;:&quot;yes&quot;,&quot;pause_on_interaction&quot;:&quot;yes&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;image_spacing_custom&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:20,&quot;sizes&quot;:[]},&quot;image_spacing_custom_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;image_spacing_custom_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image-carousel.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-image-carousel-wrapper swiper" dir="ltr">
+			<div class="elementor-image-carousel swiper-wrapper" aria-live="off">
+								<div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="1 de 6"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/6-4.webp" alt="6 (4)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="2 de 6"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/5-4.webp" alt="5 (4)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="3 de 6"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/4-5.webp" alt="4 (5)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="4 de 6"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/3-6.webp" alt="3 (6)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="5 de 6"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/2-8.webp" alt="2 (8)" /><div class="swiper-lazy-preloader"></div></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="6 de 6"><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/1-7.webp" alt="1 (7)" /><div class="swiper-lazy-preloader"></div></figure></div>			</div>
+												<div class="elementor-swiper-button elementor-swiper-button-prev" role="button" tabindex="0">
+						<svg aria-hidden="true" class="e-font-icon-svg e-eicon-chevron-left" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z"></path></svg>					</div>
+					<div class="elementor-swiper-button elementor-swiper-button-next" role="button" tabindex="0">
+						<svg aria-hidden="true" class="e-font-icon-svg e-eicon-chevron-right" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z"></path></svg>					</div>
+				
+									</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-fa1f490 e-flex e-con-boxed e-con e-parent" data-id="fa1f490" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-225f057 e-flex e-con-boxed e-con e-child" data-id="225f057" data-element_type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-8a8ddca elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="8a8ddca" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+													<img decoding="async" width="800" height="800" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20800'%3E%3C/svg%3E" class="attachment-full size-full wp-image-3827" alt="" data-lazy-srcset="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886.webp 800w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886-150x150.webp 150w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886-768x768.webp 768w" data-lazy-sizes="(max-width: 800px) 100vw, 800px" data-lazy-src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886.webp" /><noscript><img loading="lazy" decoding="async" width="800" height="800" src="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886.webp" class="attachment-full size-full wp-image-3827" alt="" srcset="https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886.webp 800w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886-300x300.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886-150x150.webp 150w, https://edfisicadozero.com.br/wp-content/uploads/2024/05/Design-sem-nome-2024-05-17T061026.886-768x768.webp 768w" sizes="(max-width: 800px) 100vw, 800px" /></noscript>													</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-c2c102d e-flex e-con-boxed e-con e-child" data-id="c2c102d" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-6394b05 elementor-widget elementor-widget-heading" data-id="6394b05" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">CINESIOLOGIA DA MUSCULAÇÃO + TODOS OS BÔNUS</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-343a3d2 elementor-widget elementor-widget-text-editor" data-id="343a3d2" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>DE R$<del>265,00</del> POR APENAS</p>						</div>
+				</div>
+				<div class="elementor-element elementor-element-a50a5de elementor-widget elementor-widget-heading" data-id="a50a5de" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">R$57,00</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-848b582 elementor-widget elementor-widget-text-editor" data-id="848b582" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>OU 8X DE R$8,29 </p>						</div>
+				</div>
+				<div class="elementor-element elementor-element-4df1bed elementor-widget__width-initial elementor-mobile-align-center elementor-align-justify elementor-widget elementor-widget-button" data-id="4df1bed" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-button-wrapper">
+			<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="https://pay.hotmart.com/S103881466M?checkoutMode=10">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">COMPRAR COM DESCONTO</span>
+					</span>
+					</a>
+		</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-6e1f394 elementor-mobile-align-center elementor-icon-list--layout-inline elementor-align-left elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="6e1f394" data-element_type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+					<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-fas-lock" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">Pagamento Seguro</span>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<span class="elementor-icon-list-icon">
+							<svg aria-hidden="true" class="e-font-icon-svg e-fas-check-square" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M400 480H48c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48zm-204.686-98.059l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.248-16.379-6.249-22.628 0L184 302.745l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.25 16.379 6.25 22.628.001z"></path></svg>						</span>
+										<span class="elementor-icon-list-text">Garantia de 7 dias</span>
+									</li>
+						</ul>
+				</div>
+				</div>
+					</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-c06f2da e-flex e-con-boxed e-con e-parent" data-id="c06f2da" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-fbc2bf3 elementor-widget elementor-widget-heading" data-id="fbc2bf3" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">PERGUNTAS FREQUENTES</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-19d3c64 elementor-widget elementor-widget-accordion" data-id="19d3c64" data-element_type="widget" data-widget_type="accordion.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-accordion">
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-2701" class="elementor-tab-title" data-tab="1" role="button" aria-controls="elementor-tab-content-2701" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Qual o prazo para receber o ebook?</a>
+					</div>
+					<div id="elementor-tab-content-2701" class="elementor-tab-content elementor-clearfix" data-tab="1" role="region" aria-labelledby="elementor-tab-title-2701"><ul><li>Liberação imediata após a aprovação do pagamento.</li><li>Para pagamento via boleto, o material é liberado após a compensação bancária que pode levar até 3 dias úteis. Após a informação de pagamento constar, imediatamente o material estará disponível.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-2702" class="elementor-tab-title" data-tab="2" role="button" aria-controls="elementor-tab-content-2702" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Como recebo o material?</a>
+					</div>
+					<div id="elementor-tab-content-2702" class="elementor-tab-content elementor-clearfix" data-tab="2" role="region" aria-labelledby="elementor-tab-title-2702"><ul><li>Após a confirmação do pagamento você receberá um email com os dados de acesso para baixar o ebook. O material estará disponível para baixar e consultar sempre que quiser.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-2703" class="elementor-tab-title" data-tab="3" role="button" aria-controls="elementor-tab-content-2703" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Por quanto tempo tenho acesso ao material?</a>
+					</div>
+					<div id="elementor-tab-content-2703" class="elementor-tab-content elementor-clearfix" data-tab="3" role="region" aria-labelledby="elementor-tab-title-2703"><ul><li>O acesso é vitálicio.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-2704" class="elementor-tab-title" data-tab="4" role="button" aria-controls="elementor-tab-content-2704" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">para quem o material é indicado?</a>
+					</div>
+					<div id="elementor-tab-content-2704" class="elementor-tab-content elementor-clearfix" data-tab="4" role="region" aria-labelledby="elementor-tab-title-2704"><ul><li>Nosso manual é indicado para estudantes e profissionais de educação física, além de praticantes de musculação e treinamento de forma geral.</li></ul></div>
+				</div>
+							<div class="elementor-accordion-item">
+					<div id="elementor-tab-title-2705" class="elementor-tab-title" data-tab="5" role="button" aria-controls="elementor-tab-content-2705" aria-expanded="false">
+													<span class="elementor-accordion-icon elementor-accordion-icon-left" aria-hidden="true">
+															<span class="elementor-accordion-icon-closed"><svg class="e-font-icon-svg e-fas-caret-square-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zM92.5 220.5l123 123c4.7 4.7 12.3 4.7 17 0l123-123c7.6-7.6 2.2-20.5-8.5-20.5H101c-10.7 0-16.1 12.9-8.5 20.5z"></path></svg></span>
+								<span class="elementor-accordion-icon-opened"><svg class="e-font-icon-svg e-fas-caret-square-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 432V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48zm355.515-140.485l-123.03-123.03c-4.686-4.686-12.284-4.686-16.971 0L92.485 291.515c-7.56 7.56-2.206 20.485 8.485 20.485h246.059c10.691 0 16.045-12.926 8.486-20.485z"></path></svg></span>
+														</span>
+												<a class="elementor-accordion-title" tabindex="0">Tem compatibilidade com quais dispositivos?</a>
+					</div>
+					<div id="elementor-tab-content-2705" class="elementor-tab-content elementor-clearfix" data-tab="5" role="region" aria-labelledby="elementor-tab-title-2705"><ul><li>O e-book se adapta a qualquer dispositivo: celulares, tablets e computadores. Desta forma você poderá aproveitar seu material onde preferir.</li></ul></div>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-7bcc44a e-flex e-con-boxed e-con e-parent" data-id="7bcc44a" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-b414bda elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="b414bda" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+													<img decoding="async" width="1640" height="516" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201640%20516'%3E%3C/svg%3E" class="attachment-full size-full wp-image-2026" alt="" data-lazy-srcset="https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome.webp 1640w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-300x94.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-1024x322.webp 1024w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-768x242.webp 768w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-1536x483.webp 1536w" data-lazy-sizes="(max-width: 1640px) 100vw, 1640px" data-lazy-src="https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome.webp" /><noscript><img loading="lazy" decoding="async" width="1640" height="516" src="https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome.webp" class="attachment-full size-full wp-image-2026" alt="" srcset="https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome.webp 1640w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-300x94.webp 300w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-1024x322.webp 1024w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-768x242.webp 768w, https://edfisicadozero.com.br/wp-content/uploads/2023/12/Copia-de-Design-sem-nome-1536x483.webp 1536w" sizes="(max-width: 1640px) 100vw, 1640px" /></noscript>													</div>
+				</div>
+		<div class="elementor-element elementor-element-6711775 e-flex e-con-boxed e-con e-child" data-id="6711775" data-element_type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-00f6ffa elementor-widget elementor-widget-heading" data-id="00f6ffa" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">QUEM SOMOS NÓS</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-02e4d0c elementor-widget elementor-widget-text-editor" data-id="02e4d0c" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p><strong>Bem-vindo à Educação Física do Zero. </strong>Somos uma instituição dedicada ao aperfeiçoamento e desenvolvimento de estudantes e profissionais no campo da Educação Física.</p><p><span style="color: #fd002a;"><strong>Desde nossa fundação, temos o orgulho de ter impactado a vida profissional de mais de 10.000 alunos,</strong></span> oferecendo-lhes recursos educacionais de alta qualidade, metodologias inovadoras e um ambiente de aprendizado dinâmico e inclusivo. Acreditamos firmemente que a educação é a chave para desbloquear o potencial humano, e é com esse espírito que conduzimos nosso trabalho.</p><p><span style="color: #ffffff;">Nossa missão é simples, mas poderosa: <strong>capacitar e inspirar</strong>.</span> Capacitar nossos alunos com conhecimento prático e teórico em educação física e inspirá-los a alcançar novos patamares em suas carreiras.</p>						</div>
+				</div>
+					</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-985367c e-flex e-con-boxed e-con e-parent" data-id="985367c" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-52defa8 elementor-widget elementor-widget-text-editor" data-id="52defa8" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+							<p>EDUCAÇÃO FÍSICA DO ZERO &#8211; TODOS OS DIREITOS RESERVADOS &#8211; 2024</p>						</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-dd84fe1 e-flex e-con-boxed e-con e-parent" data-id="dd84fe1" data-element_type="container">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-c802176 elementor-widget elementor-widget-html" data-id="c802176" data-element_type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+			<!-- Meta Pixel Code -->
+<script type="rocketlazyloadscript">
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '460365523125955');
+fbq('track', 'PageView');
+</script>
+<noscript><img loading="lazy" height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=460365523125955&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->		</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hello-elementor/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script type="rocketlazyloadscript" data-rocket-type='text/javascript'>
+				const lazyloadRunObserver = () => {
+					const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+					const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+						entries.forEach( ( entry ) => {
+							if ( entry.isIntersecting ) {
+								let lazyloadBackground = entry.target;
+								if( lazyloadBackground ) {
+									lazyloadBackground.classList.add( 'e-lazyloaded' );
+								}
+								lazyloadBackgroundObserver.unobserve( entry.target );
+							}
+						});
+					}, { rootMargin: '200px 0px 200px 0px' } );
+					lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+						lazyloadBackgroundObserver.observe( lazyloadBackground );
+					} );
+				};
+				const events = [
+					'DOMContentLoaded',
+					'elementor/lazyload/observe',
+				];
+				events.forEach( ( event ) => {
+					document.addEventListener( event, lazyloadRunObserver );
+				} );
+			</script>
+			        <script type="rocketlazyloadscript" id="set-pbid-for-pys">
+            function pys_get_pbid(name) {
+                var v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+                return v ? v[2] : null;
+            }
+            function pys_set_pbid(name, value, days) {
+                var d = new Date;
+                d.setTime(d.getTime() + 24*60*60*1000*days);
+                document.cookie = name + "=" + value + ";path=/;expires=" + d.toGMTString();
+            }
+            var name = 'pbid';
+            var pbidHash = "017a1c84034a2df167b86faf4aa3e6c85a55dcb9bc727b25bbdbc851bebfb106";
+
+            if(pys_get_pbid(name) != pbidHash || pys_get_pbid(name) == '') { // prevent re send event if user update page
+                pys_set_pbid(name,pbidHash,180)
+            }
+        </script>
+	    <noscript><img height="1" width="1" style="display: none;" src="https://www.facebook.com/tr?id=270679308708411&ev=PageView&noscript=1&eid=2706793087084115b3715ad-21dd-4bd5-8534-e7f35a352ecf&cd%5Bpage_title%5D=Cinesiologia3&cd%5Bpost_type%5D=page&cd%5Bpost_id%5D=3753&cd%5Bplugin%5D=PixelYourSite&cd%5Bevent_url%5D=edfisicadozero.com.br%2Fcinesiologia3%2F&cd%5Buser_role%5D=guest" alt=""></noscript>
+<script type="rocketlazyloadscript" id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://edfisicadozero.com.br","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script type="rocketlazyloadscript" id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/themes/hello-elementor/assets/js/hello-frontend.min.js?ver=1.0.0" id="hello-theme-frontend-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/elementor-pro/assets/js/webpack-pro.runtime.min.js?ver=3.22.0" id="elementor-pro-webpack-runtime-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=3.24.1" id="elementor-webpack-runtime-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=3.24.1" id="elementor-frontend-modules-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-includes/js/dist/hooks.min.js?ver=dd5603f07f9220ed27f1" id="wp-hooks-js"></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-includes/js/dist/i18n.min.js?ver=c26c3dc7bed366793375" id="wp-i18n-js"></script>
+<script type="rocketlazyloadscript" id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script type="rocketlazyloadscript" id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/edfisicadozero.com.br\/wp-admin\/admin-ajax.php","nonce":"b95ad082d6","urls":{"assets":"https:\/\/edfisicadozero.com.br\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/edfisicadozero.com.br\/wp-json\/"},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"pt_BR","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/edfisicadozero.com.br\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=3.22.0" id="elementor-pro-frontend-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3" id="jquery-ui-core-js" defer></script>
+<script type="rocketlazyloadscript" id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Compartilhar no Facebook","shareOnTwitter":"Compartilhar no Twitter","pinIt":"Fixar","download":"Baixar","downloadImage":"Baixar imagem","fullscreen":"Tela cheia","zoom":"Zoom","share":"Compartilhar","playVideo":"Reproduzir v\u00eddeo","previous":"Anterior","next":"Pr\u00f3ximo","close":"Fechar","a11yCarouselWrapperAriaLabel":"Carrossel | Rolagem horizontal: Setas para esquerda e direita","a11yCarouselPrevSlideMessage":"Slide anterior","a11yCarouselNextSlideMessage":"Pr\u00f3ximo slide","a11yCarouselFirstSlideMessage":"Este \u00e9 o primeiro slide","a11yCarouselLastSlideMessage":"Este \u00e9 o \u00faltimo slide","a11yCarouselPaginationBulletMessage":"Ir para o slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Dispositivos m\u00f3veis no modo retrato","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Dispositivos m\u00f3veis no modo paisagem","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet no modo retrato","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet no modo paisagem","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Notebook","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Tela ampla (widescreen)","value":2400,"default_value":2400,"direction":"min","is_enabled":false}}},"version":"3.24.1","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"container_grid":true,"e_swiper_latest":true,"e_nested_atomic_repeaters":true,"e_onboarding":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"home_screen":true,"ai-layout":true,"landing-pages":true,"nested-elements":true,"link-in-bio":true,"floating-buttons":true,"display-conditions":true,"form-submissions":true,"taxonomy-filter":true},"urls":{"assets":"https:\/\/edfisicadozero.com.br\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/edfisicadozero.com.br\/wp-admin\/admin-ajax.php"},"nonces":{"floatingButtonsClickTracking":"752d3c597d"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","hello_header_logo_type":"title","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":3753,"title":"Cinesiologia3%20-%20Institucional","excerpt":"","featuredImage":false}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=3.24.1" id="elementor-frontend-js" defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://edfisicadozero.com.br/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=3.22.0" id="pro-elements-handlers-js" defer></script>
+<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload,iframe[data-lazy-src]",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://edfisicadozero.com.br/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script><script>function lazyLoadThumb(e,alt){var t='<img data-lazy-src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"><noscript><img src="https://i.ytimg.com/vi/ID/hqdefault.jpg" alt="" width="480" height="360"></noscript>',a='<button class="play" aria-label="play Youtube video"></button>';t=t.replace('alt=""','alt="'+alt+'"');return t.replace("ID",e)+a}function lazyLoadYoutubeIframe(){var e=document.createElement("iframe"),t="ID?autoplay=1";t+=0===this.parentNode.dataset.query.length?'':'&'+this.parentNode.dataset.query;e.setAttribute("src",t.replace("ID",this.parentNode.dataset.src)),e.setAttribute("frameborder","0"),e.setAttribute("allowfullscreen","1"),e.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"),this.parentNode.parentNode.replaceChild(e,this.parentNode)}document.addEventListener("DOMContentLoaded",function(){var e,t,p,a=document.getElementsByClassName("rll-youtube-player");for(t=0;t<a.length;t++)e=document.createElement("div"),e.setAttribute("data-id",a[t].dataset.id),e.setAttribute("data-query", a[t].dataset.query),e.setAttribute("data-src", a[t].dataset.src),e.innerHTML=lazyLoadThumb(a[t].dataset.id,a[t].dataset.alt),a[t].appendChild(e),p=e.querySelector('.play'),p.onclick=lazyLoadYoutubeIframe});</script>	<script>class RocketElementorAnimation{constructor(){this.deviceMode=document.createElement("span"),this.deviceMode.id="elementor-device-mode-wpr",this.deviceMode.setAttribute("class","elementor-screen-only"),document.body.appendChild(this.deviceMode)}_detectAnimations(){let t=getComputedStyle(this.deviceMode,":after").content.replace(/"/g,"");this.animationSettingKeys=this._listAnimationSettingsKeys(t),document.querySelectorAll(".elementor-invisible[data-settings]").forEach(t=>{const e=t.getBoundingClientRect();if(e.bottom>=0&&e.top<=window.innerHeight)try{this._animateElement(t)}catch(t){}})}_animateElement(t){const e=JSON.parse(t.dataset.settings),i=e._animation_delay||e.animation_delay||0,n=e[this.animationSettingKeys.find(t=>e[t])];if("none"===n)return void t.classList.remove("elementor-invisible");t.classList.remove(n),this.currentAnimation&&t.classList.remove(this.currentAnimation),this.currentAnimation=n;let s=setTimeout(()=>{t.classList.remove("elementor-invisible"),t.classList.add("animated",n),this._removeAnimationSettings(t,e)},i);window.addEventListener("rocket-startLoading",function(){clearTimeout(s)})}_listAnimationSettingsKeys(t="mobile"){const e=[""];switch(t){case"mobile":e.unshift("_mobile");case"tablet":e.unshift("_tablet");case"desktop":e.unshift("_desktop")}const i=[];return["animation","_animation"].forEach(t=>{e.forEach(e=>{i.push(t+e)})}),i}_removeAnimationSettings(t,e){this._listAnimationSettingsKeys().forEach(t=>delete e[t]),t.dataset.settings=JSON.stringify(e)}static run(){const t=new RocketElementorAnimation;requestAnimationFrame(t._detectAnimations.bind(t))}}document.addEventListener("DOMContentLoaded",RocketElementorAnimation.run);</script></body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1768403401 -->
